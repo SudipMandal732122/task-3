@@ -5,17 +5,20 @@ interface ButtonProps {
   onClick?: () => void;
   variant?: 'primary' | 'secondary';
   type?: 'button' | 'submit';
+  currStep?:number;
 }
 
 export const Button: React.FC<ButtonProps> = ({ 
   children, 
   onClick, 
   variant = 'primary', 
-  type = 'button' 
+  type = 'button' ,
+  currStep=0
 }) => {
-  const baseClasses = 'px-6 py-3 rounded-lg font-medium cursor-pointer transition-colors';
+  const baseClasses = 'px-4 py-2 rounded font-medium cursor-pointer transition-colors';
+  const bgBlue= currStep===4 ? 'bg-[hsl(243,100%,62%)] hover:bg-[hsla(243,100%,62%,0.75)] ' : 'bg-[hsl(213,96%,18%)]  hover:bg-blue-900';
   const variantClasses = variant === 'primary'
-    ? 'bg-blue-900 text-white hover:bg-blue-800'
+    ? `text-white  ${bgBlue}`
     : 'text-gray-500 hover:text-[hsl(213,96%,18%)]';
   
   return (

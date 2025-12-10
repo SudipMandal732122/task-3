@@ -39,7 +39,7 @@ export const Summary: React.FC<SummaryProps> = ({ formData, onChangePlan }) => {
       <h1 className="text-3xl font-bold text-[hsl(213,96%,18%)] mb-2">Finishing up</h1>
       <p className="text-gray-500 mb-8">Double-check everything looks OK before confirming.</p>
       
-      <div className="bg-blue-50 rounded-lg p-6">
+      <div className="bg-blue-50/50  rounded-lg max-[375px]:p-4 p-6">
         <div className="flex items-center justify-between pb-4 border-b border-gray-300">
           <div>
             <div className="font-bold text-[hsl(213,96%,18%)]">
@@ -71,9 +71,9 @@ export const Summary: React.FC<SummaryProps> = ({ formData, onChangePlan }) => {
         )}
       </div>
 
-      <div className="flex items-center justify-between px-6 mt-6">
+      <div className="flex items-center justify-between  max-[376px]:px-3 px-6 mt-6">
         <div className="text-gray-500 opacity-75">Total (per {isYearly ? 'year' : 'month'})</div>
-        <div className="text-2xl font-bold text-blue-600">
+        <div className="text-xl font-bold text-blue-600">
           +${total}/{isYearly ? 'yr' : 'mo'}
         </div>
       </div>

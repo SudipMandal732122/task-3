@@ -10,8 +10,7 @@ export const ThankYou: React.FC = () => {
       
       <h1 className="text-3xl font-bold text-[hsl(213,96%,18%)] mb-4">Thank you!</h1>
       <p className="text-gray-400 max-w-md">
-        Thanks for confirming your subscription! We hope you have fun using our platform. 
-        If you ever need support, please feel free to email us at support@loremgaming.com.
+        Thanks for confirming your subscription! We hope you have fun using our platform.If you ever need support, please feel free to email us at support@loremgaming.com.
       </p>
     </div>
   );

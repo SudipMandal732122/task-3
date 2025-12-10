@@ -13,17 +13,33 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({ currentStep, isMob
     { number: 4, label: 'SUMMARY' }
   ];
 
+  const totalSteps = steps.length;
+  // --- Logic for highlighting the step ---
+  const getHighlightClass = (stepNumber: number) => {
+    // 1. Is the current step the one we are on? (e.g., currentStep=3, stepNumber=3)
+    const isActive = currentStep === stepNumber;
+    
+    // 2. Are we past the last step, and is this step the final one? 
+    // This is true when currentStep=5 and stepNumber=4
+    const isFinalActive = currentStep > totalSteps && stepNumber === totalSteps;
+
+    // Combine the conditions: highlight if isActive OR isFinalActive
+    const shouldHighlight = isActive || isFinalActive;
+
+    return shouldHighlight
+      ? 'bg-[hsl(206,94%,87%)] text-[hsl(213,96%,18%)] border-0'
+      : 'bg-transparent text-white border-[1.5px] border-white';
+  };
+
+
   if (isMobile) {
     return (
       <div className="flex justify-center gap-5 py-8">
         {steps.map((step) => (
           <div
             key={step.number}
-            className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl font-medium transition-colors ${
-              currentStep === step.number
-                ? 'bg-[hsl(206,94%,87%)]   text-[hsl(213,96%,18%)] border-0'
-                : 'bg-transparent text-white border-2   border-white'
-            }`}
+            className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl font-medium ${
+            getHighlightClass(step.number)}`}
           >
             {step.number}
           </div>
@@ -37,11 +53,8 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({ currentStep, isMob
       {steps.map((step) => (
         <div key={step.number} className="flex items-center gap-4">
           <div
-            className={`w-10 h-10 rounded-full flex items-center justify-center font-bold border-2 transition-colors ${
-              currentStep === step.number
-                ? 'bg-blue-300 text-blue-900 border-blue-300'
-                : 'bg-transparent text-white border-white'
-            }`}
+            className={`w-10 h-10 rounded-full flex items-center justify-center font-bold  transition-colors ${
+            getHighlightClass(step.number)}`}
           >
             {step.number}
           </div>

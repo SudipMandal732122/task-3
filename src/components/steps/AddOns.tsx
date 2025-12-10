@@ -35,7 +35,7 @@ export const AddOns: React.FC<AddOnsProps> = ({ formData, onChange }) => {
             key={addon.id}
             onClick={() => toggleAddon(addon.id as keyof FormData['addons'])}
             className={`border-[0.085rem] rounded-lg p-4 flex items-center gap-4 cursor-pointer transition-all hover:border-[hsl(213,96%,18%)] ${
-              formData.addons[addon.id as keyof FormData['addons']] ? 'border-[hsl(213,96%,18%)] bg-blue-50' : 'border-gray-300'
+              formData.addons[addon.id as keyof FormData['addons']] ? 'border-[hsl(213,96%,18%)] bg-blue-50/50' : 'border-gray-300'
             }`}
           >
             <div className="flex items-center justify-center">

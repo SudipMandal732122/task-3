@@ -9,6 +9,21 @@ interface PersonalInfoProps {
 }
 
 export const PersonalInfo: React.FC<PersonalInfoProps> = ({ formData, onChange, errors }) => {
+
+  const handleNameChange = (value: string) => {
+    // Regex: /[0-9]/g matches any digit (0-9). Replace it with an empty string.
+    const filteredValue = value.replace(/[0-9]/g, '');
+    onChange({ name: filteredValue });
+  };
+
+  // 2. Allows only digits (0-9), and common phone characters (spaces, +, -).
+  const handlePhoneChange = (value: string) => {
+    // Regex: /[^0-9\s+-]/g matches anything that IS NOT a digit, space, plus, or hyphen.
+    // Replace the disallowed characters with an empty string.
+    const filteredValue = value.replace(/[^0-9\s+-]/g, '');
+    onChange({ phone: filteredValue });
+  };
+
   return (
     <div>
       <h1 className="text-3xl font-bold text-[hsl(213,96%,18%)] mb-4">Personal info</h1>
@@ -18,8 +33,10 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({ formData, onChange, 
         label="Name"
         placeholder="e.g. Stephen King"
         value={formData.name}
-        onChange={(value) => onChange({ name: value })}
+        onChange={handleNameChange}
         error={errors.name}
+        type="text"
+        pattern="[a-zA-Z\s]*"
       />
       
       <Input
@@ -35,9 +52,11 @@ export const PersonalInfo: React.FC<PersonalInfoProps> = ({ formData, onChange, 
         label="Phone Number"
         placeholder="e.g. +1 234 567 890"
         value={formData.phone}
-        onChange={(value) => onChange({ phone: value })}
+        onChange={handlePhoneChange}
         error={errors.phone}
         type="tel"
+        inputMode="numeric" 
+        pattern="[0-9\s+-]*"
       />
     </div>
   );
